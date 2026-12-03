@@ -1,6 +1,0 @@
-int infinito(int n) {
-    return infinito(n + 1);
-}
-void main() {
-    imprimir(infinito(0));
-}
