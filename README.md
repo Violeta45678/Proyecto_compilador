@@ -6,6 +6,7 @@ Compilador completo en Python, implementado a mano, sin generadores automáticos
 - Violeta Sofia Martinez Puente
 - Dalila Astrid Murcia Medina
 - Marelin Valeriana Romualdo Leonor
+- Lucio Luke Landero
 
 Universidad de Sonsonate, Ingeniería en Sistemas Computacionales. Curso: Compiladores.
 
