@@ -1,0 +1,10 @@
+// Fase 4: provoca una división entre cero en tiempo de ejecución
+int dividir(int a, int b) {
+    return a / b;
+}
+
+void main() {
+    imprimir("Antes de dividir");
+    imprimir(dividir(10, 0));
+    imprimir("Esto ya no se imprime");
+}
