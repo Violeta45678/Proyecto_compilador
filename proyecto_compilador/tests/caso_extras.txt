@@ -1,9 +1,0 @@
-float mitad(float n) { return n / 2.0; }
-void main() {
-    string texto = "Hola" + " mundo";
-    float x = mitad(5);
-    int n = 2 * 3 + 4;
-    int sin_usar;
-    imprimir(texto, texto == "Hola mundo", texto != "Otro");
-    imprimir(x, n, -7 / 2, x > 2);
-}

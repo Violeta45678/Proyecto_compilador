@@ -1,6 +1,0 @@
-int obtener(int n) {
-    if (n > 0) return n;
-}
-void main() {
-    imprimir(obtener(0));
-}
