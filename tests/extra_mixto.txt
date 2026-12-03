@@ -1,0 +1,37 @@
+// Extras: globales, ocultamiento de nombres, float, string, división negativa
+int limite = 3;
+float tasa = 0.5;
+string saludo = "Hola";
+
+int signo(int x) {
+    if (x < 0) return -1;
+    if (x == 0) return 0;
+    return 1;
+}
+
+float mitad(int x) {
+    return x * tasa;
+}
+
+void main() {
+    int limite = 10;                  // oculta a la global
+    {
+        int limite = 20;              // oculta a la local
+        imprimir("interno", limite);
+    }
+    imprimir("local", limite);
+    imprimir(saludo, "mundo");
+    imprimir(-7 / 2, 7 / -2, signo(-5), signo(0), signo(9));
+    imprimir(mitad(5), 2 * 3 + 4, 1.5 + 2);
+    float acum;
+    int n;
+    string vacio;
+    imprimir("defecto:", acum, n, vacio);
+    for (int i = 0; i < 3; i = i + 1) {
+        acum = acum + i / 2.0;
+    }
+    imprimir("acum", acum, acum > 1, acum != 1.5, 3 > 2.5);
+    int j = 0;
+    while (j < 2) { j = j + 1; }
+    imprimir(j == 2, -(3 - 5));
+}

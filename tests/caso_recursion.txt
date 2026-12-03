@@ -1,0 +1,21 @@
+// Fase 4: función recursiva (factorial y Fibonacci) y un ciclo
+int factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int fib(int n) {
+    if (n < 2) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+
+void main() {
+    for (int i = 1; i <= 6; i = i + 1) {
+        imprimir("factorial de", i, "=", factorial(i));
+    }
+    int k = 0;
+    while (k < 10) {
+        imprimir("fib", k, "=", fib(k));
+        k = k + 1;
+    }
+}

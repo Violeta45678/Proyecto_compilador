@@ -198,6 +198,7 @@ class AnalizadorSemantico:
     def tipo_de(self, nodo: ASTNode, tipo: str) -> str:
         """Guarda el tipo calculado en el nodo (para --ast) y lo devuelve."""
         nodo.tipo_calculado = tipo
+        nodo.type = tipo                 # alias que usa el generador de código (Fase 4)
         return tipo
 
     def ya_declarado(self, categoria: str, nombre: str, previo: Symbol,
@@ -240,6 +241,10 @@ class AnalizadorSemantico:
                        f"(tipos válidos: int, float, string, void)", nodo.linea, nodo.columna)
         retorno = self.tipo_efectivo(retorno)
 
+        if nombre == "main" and parametros.hijos:
+            self.error("La función main no debe recibir parámetros", linea_n, col_n)
+        if nombre == "imprimir":
+            self.error("La función imprimir es predefinida y no puede redefinirse", linea_n, col_n)
         previo = self.tabla.buscar_local(nombre)
         if previo is not None:
             self.ya_declarado("funcion", nombre, previo, linea_n, col_n)
@@ -305,6 +310,7 @@ class AnalizadorSemantico:
                 nombre, "variable", tipo, self.tabla.actual.nombre, variable.linea,
                 variable.columna, asignado=bool(variable.hijos) or es_global))
         variable.tipo_calculado = tipo
+        variable.type = tipo
 
     # ---------------- sentencias ----------------
 
@@ -491,7 +497,7 @@ class AnalizadorSemantico:
 
     # ---------------- reporte ----------------
 
-    def imprimir_reporte(self) -> None:
+    def imprimir_reporte(self, resultado_final: bool = True) -> None:
         print("=== ANÁLISIS SEMÁNTICO ===")
         for e in self.errores:
             print(e)
@@ -507,7 +513,7 @@ class AnalizadorSemantico:
             print(f"Advertencias: {len(self.advertencias)}")
         if self.errores:
             print(f"Resultado: {len(self.errores)} error(es) encontrados")
-        else:
+        elif resultado_final:
             print("Resultado: COMPILACIÓN EXITOSA")
 
     def imprimir_tabla(self) -> None:
